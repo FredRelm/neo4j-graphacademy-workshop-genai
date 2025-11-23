@@ -1,6 +1,8 @@
 .vscode
 .env
 .venv
+.python-version
+.idea/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

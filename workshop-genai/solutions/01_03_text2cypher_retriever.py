@@ -4,6 +4,7 @@ from neo4j_graphrag.embeddings import OpenAIEmbeddings
 from neo4j_graphrag.retrievers import Text2CypherRetriever
 from neo4j_graphrag.generation import GraphRAG
 from neo4j_graphrag.schema import get_schema
+import asyncio
 
 # Load environment variables
 import os
@@ -40,7 +41,7 @@ print("Generated Cypher:", cypher_query.metadata["cypher"])
 print("Cypher Query Results:")
 for record in cypher_query.records:
     print(record)
-    
+
 
 # --- Initialize RAG and Perform Search ---
 query = "Who are the assets managers?"
@@ -53,6 +54,8 @@ print(response.answer)
 print("Generate Cypher:", response.retriever_result.metadata["cypher"])
 print("Context:", *response.retriever_result.items, sep="\n")
 
+# Close the driver connection to prevent cleanup warnings
+driver.close()
 
 """
 Summarise the products mentioned in the company filings.
